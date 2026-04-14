@@ -1,0 +1,380 @@
+/* AI Mail Assistant - Popup Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  width: 380px;
+  min-height: 200px;
+  background-color: #fff;
+  color: #333;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.popup-header {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.popup-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: #e8f4fd;
+  border-color: #4a90d9;
+}
+
+.action-btn:active {
+  background: #d0e8f9;
+}
+
+.action-btn.highlight {
+  background: #fff3cd;
+  border-color: #ffc107;
+}
+
+.action-btn.highlight:hover {
+  background: #ffe69c;
+  border-color: #ffca2c;
+}
+
+.action-btn .btn-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.action-btn .btn-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Language Section */
+.language-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.language-section label {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.language-section select {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-confirm {
+  padding: 6px 12px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirm:hover {
+  background: #3a7bc8;
+}
+
+/* Loading Indicator */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+  color: #666;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Result Container */
+.result-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.result-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-copy {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.btn-copy:hover {
+  background: #f0f0f0;
+}
+
+.btn-copy.copied {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+/* Reasoning Section */
+.reasoning-section {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.reasoning-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6c757d;
+  background: #e9ecef;
+  position: sticky;
+  top: 0;
+}
+
+.reasoning-content {
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6c757d;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-style: italic;
+}
+
+.result-content {
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Markdown Styles */
+.markdown-body h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 12px 0 8px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.markdown-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0 6px 0;
+}
+
+.markdown-body h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 8px 0 4px 0;
+}
+
+.markdown-body p {
+  margin: 8px 0;
+}
+
+.markdown-body ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.markdown-body li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+}
+
+.markdown-body em {
+  font-style: italic;
+}
+
+.markdown-body code {
+  background: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 12px;
+  color: #d63384;
+}
+
+.markdown-body pre {
+  background: #f6f8fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.markdown-body a {
+  color: #4a90d9;
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 12px 0;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid #dfe2e5;
+  padding-left: 12px;
+  margin: 8px 0;
+  color: #6a737d;
+}
+
+/* Error Container */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 32px;
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 13px;
+  color: #721c24;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.btn-settings {
+  padding: 8px 16px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-settings:hover {
+  background: #5a6268;
+}
+
+/* Footer */
+.popup-footer {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.btn-link:hover {
+  color: #4a90d9;
+  text-decoration: underline;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}

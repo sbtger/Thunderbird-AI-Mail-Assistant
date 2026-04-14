@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mail Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>AI Mail Assistant</h1>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button id="btnTranslate" class="action-btn">
+        <span class="btn-icon">&#127760;</span>
+        <span class="btn-label">Translate</span>
+      </button>
+      <button id="btnSummarize" class="action-btn">
+        <span class="btn-icon">&#128196;</span>
+        <span class="btn-label">Summarize</span>
+      </button>
+      <button id="btnSummarizeCN" class="action-btn highlight">
+        <span class="btn-icon">&#128196;</span>
+        <span class="btn-label">总结(中文)</span>
+      </button>
+      <button id="btnCodeReview" class="action-btn">
+        <span class="btn-icon">&#128187;</span>
+        <span class="btn-label">Code Review</span>
+      </button>
+      <button id="btnDiffReview" class="action-btn">
+        <span class="btn-icon">&#128260;</span>
+        <span class="btn-label">Diff Review</span>
+      </button>
+    </div>
+
+    <!-- Language Selection for Translation -->
+    <div id="languageSection" class="language-section hidden">
+      <label for="targetLang">Target Language:</label>
+      <select id="targetLang">
+        <option value="Chinese">Chinese</option>
+        <option value="English">English</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Korean">Korean</option>
+        <option value="French">French</option>
+        <option value="German">German</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Russian">Russian</option>
+        <option value="Portuguese">Portuguese</option>
+        <option value="Italian">Italian</option>
+      </select>
+      <button id="btnConfirmTranslate" class="btn-confirm">Translate</button>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Processing...</span>
+    </div>
+
+    <!-- Result Display -->
+    <div id="resultContainer" class="result-container hidden">
+      <div class="result-header">
+        <h2 id="resultTitle">Result</h2>
+        <button id="btnCopy" class="btn-copy" title="Copy to clipboard">&#128203;</button>
+      </div>
+      <!-- Reasoning/Thinking Process -->
+      <div id="reasoningSection" class="reasoning-section hidden">
+        <div class="reasoning-header">&#129504; Thinking...</div>
+        <div id="reasoningContent" class="reasoning-content"></div>
+      </div>
+      <div id="resultContent" class="result-content markdown-body"></div>
+    </div>
+
+    <!-- Error Display -->
+    <div id="errorContainer" class="error-container hidden">
+      <div class="error-icon">&#9888;</div>
+      <div id="errorMessage" class="error-message"></div>
+      <button id="btnOpenSettings" class="btn-settings">Open Settings</button>
+    </div>
+
+    <!-- Settings Link -->
+    <footer class="popup-footer">
+      <button id="btnSettings" class="btn-link">&#9881; Settings</button>
+    </footer>
+  </div>
+
+  <script src="../utils/markdown.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

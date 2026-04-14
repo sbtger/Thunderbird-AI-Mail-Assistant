@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mail Assistant - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Mail Assistant Settings</h1>
+
+    <!-- API Configuration Section -->
+    <section class="settings-section">
+      <h2>API Configuration</h2>
+
+      <div class="form-group">
+        <label for="apiEndpoint">API Base URL</label>
+        <input type="url" id="apiEndpoint" placeholder="https://api.openai.com/v1">
+        <small>API base URL. Examples:<br>
+        • OpenAI: https://api.openai.com/v1<br>
+        • 阿里云DashScope: https://dashscope.aliyuncs.com/compatible-mode/v1<br>
+        • DeepSeek: https://api.deepseek.com/v1<br>
+        /chat/completions will be appended automatically</small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <div class="input-with-button">
+          <input type="password" id="apiKey" placeholder="sk-...">
+          <button type="button" id="toggleApiKey" class="btn-icon" title="Toggle visibility">
+            <span class="eye-icon">&#128065;</span>
+          </button>
+        </div>
+        <small>Your API key is stored locally and never sent to third parties</small>
+      </div>
+
+      <div class="form-group">
+        <label for="model">Model</label>
+        <input type="text" id="model" placeholder="qwen-plus">
+        <small>Model name. Examples: gpt-4, gpt-3.5-turbo, qwen-plus, qwen-turbo, deepseek-chat</small>
+      </div>
+
+      <div class="form-group">
+        <label for="targetLanguage">Translation Target Language</label>
+        <select id="targetLanguage">
+          <option value="Chinese">Chinese</option>
+          <option value="English">English</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Korean">Korean</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Spanish">Spanish</option>
+          <option value="Russian">Russian</option>
+          <option value="Portuguese">Portuguese</option>
+          <option value="Italian">Italian</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button type="button" id="testConnection" class="btn btn-secondary">Test Connection</button>
+      </div>
+      <div id="connectionResult" class="connection-result hidden"></div>
+    </section>
+
+    <!-- Prompt Templates Section -->
+    <section class="settings-section">
+      <h2>Prompt Templates</h2>
+      <p class="section-description">
+        Customize the prompts used for each AI function. Use <code>{content}</code> for email content
+        and <code>{target_lang}</code> for target language.
+      </p>
+
+      <div class="form-group">
+        <label for="promptTranslate">Translation Prompt</label>
+        <textarea id="promptTranslate" rows="6" placeholder="Enter translation prompt template..."></textarea>
+        <button type="button" class="btn-reset" data-target="promptTranslate" data-type="translate">Reset to Default</button>
+      </div>
+
+      <div class="form-group">
+        <label for="promptSummarize">Summarization Prompt (English)</label>
+        <textarea id="promptSummarize" rows="6" placeholder="Enter summarization prompt template..."></textarea>
+        <button type="button" class="btn-reset" data-target="promptSummarize" data-type="summarize">Reset to Default</button>
+      </div>
+
+      <div class="form-group">
+        <label for="promptSummarizeCN">总结提示词 (中文)</label>
+        <textarea id="promptSummarizeCN" rows="6" placeholder="输入中文总结提示词模板..."></textarea>
+        <button type="button" class="btn-reset" data-target="promptSummarizeCN" data-type="summarizeCN">Reset to Default</button>
+      </div>
+
+      <div class="form-group">
+        <label for="promptCodeReview">Code Review Prompt</label>
+        <textarea id="promptCodeReview" rows="6" placeholder="Enter code review prompt template..."></textarea>
+        <button type="button" class="btn-reset" data-target="promptCodeReview" data-type="codeReview">Reset to Default</button>
+      </div>
+
+      <div class="form-group">
+        <label for="promptDiffReview">Diff Review Prompt</label>
+        <textarea id="promptDiffReview" rows="6" placeholder="Enter diff review prompt template..."></textarea>
+        <button type="button" class="btn-reset" data-target="promptDiffReview" data-type="diffReview">Reset to Default</button>
+      </div>
+    </section>
+
+    <!-- Save/Reset Buttons -->
+    <section class="settings-section">
+      <div class="button-group">
+        <button type="button" id="saveSettings" class="btn btn-primary">Save Settings</button>
+        <button type="button" id="resetSettings" class="btn btn-danger">Reset All to Defaults</button>
+      </div>
+      <div id="saveResult" class="save-result hidden"></div>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

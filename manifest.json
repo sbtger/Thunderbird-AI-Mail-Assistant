@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "AI Mail Assistant",
+  "version": "1.0.1",
+  "description": "AI-powered email translation, summarization, and code review for Thunderbird",
+  "author": "AI Mail Assistant Team",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-mail-assistant@thunderbird.example.com",
+      "strict_min_version": "115.0"
+    }
+  },
+
+  "permissions": [
+    "messagesRead",
+    "storage",
+    "activeTab",
+    "tabs",
+    "https://*/*",
+    "http://*/*"
+  ],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "message_display_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg",
+      "48": "icons/icon-48.svg"
+    },
+    "default_title": "AI Mail Assistant"
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "32": "icons/icon-32.svg",
+    "48": "icons/icon-48.svg",
+    "128": "icons/icon-128.svg"
+  }
+}
